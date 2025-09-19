@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.kotlinology.recyclerview.databinding.ActivityMainBinding
 
@@ -43,5 +44,12 @@ class MainActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerView.layoutManager = layoutManager
         binding.recyclerView.adapter = adapter
+
+        val dividerItemDecoration = DividerItemDecoration(
+            binding.recyclerView.context,
+            layoutManager.orientation
+        )
+
+        binding.recyclerView.addItemDecoration(dividerItemDecoration)
     }
 }
